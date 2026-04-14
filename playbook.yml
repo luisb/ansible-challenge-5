@@ -1,0 +1,12 @@
+---
+- name: Compliance
+  hosts: all
+  become: true
+  tasks:
+    - name: Gather service facts
+      ansible.builtin.service_facts:
+
+    - name: Run custom module
+      compliance_facts:
+        selinux_status: "{{ ansible_facts['selinux']['status'] }}"
+        firewalld_status: "{{ ansible_facts['services']['firewalld.service']['state'] }}"
