@@ -1,5 +1,3 @@
 [rhel]
 pnode1
-
-[debian]
-riker
+pnode2
