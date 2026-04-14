@@ -2,6 +2,9 @@
 - name: Compliance
   hosts: all
   become: true
+  gather_facts: true
+  serial: 2
+  max_fail_percentage: 20
   tasks:
     - name: Gather service facts
       ansible.builtin.service_facts:
