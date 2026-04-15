@@ -1,0 +1,12 @@
+---
+# tasks file for hardening
+- name: Enable SELinux
+  ansible.posix.selinux:
+    policy: targeted
+    state: enforcing
+  notify: reboot
+
+- name: Start firewalld
+  ansible.builtin.service:
+    name: firewalld
+    state: started

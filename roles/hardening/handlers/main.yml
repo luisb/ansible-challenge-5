@@ -1,0 +1,5 @@
+---
+# handlers file for hardening
+- name: reboot
+  ansible.builtin.reboot:
+
