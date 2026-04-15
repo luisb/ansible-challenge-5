@@ -11,5 +11,10 @@
 
     - name: Run custom module
       compliance_facts:
-        selinux_status: "{{ ansible_facts['selinux']['status'] }}"
-        firewalld_status: "{{ ansible_facts['services']['firewalld.service']['state'] }}"
+        selinux_status: "{{ ansible_facts['selinux']['status'] | default('disabled') }}"
+        firewalld_status: "{{ ansible_facts['services']['firewalld.service']['state'] | default('stopped') }}"
+    
+    - name: Apply hardening if needed
+      ansible.builtin.import_role:
+        name: hardening
+      when: ansible_facts['compliance']['needs_hardening'] | default(false)
